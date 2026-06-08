@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Brewhouse Cafe — World Cup 2026 Reservations</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0A;
+  --pub-dark:#111A0F;
+  --pub-green:#1A2E1A;
+  --surface:#161E14;
+  --surface2:#1E2A1C;
+  --border:#2A3A28;
+  --gold:#C9A84C;
+  --gold2:#F0C84A;
+  --red:#8B1A1A;
+  --red2:#B22222;
+  --cream:#F0E6D0;
+  --text:#EDE8DF;
+  --muted:#7A8C76;
+  --wa:#25D366;
+  --white:#FFFFFF;
+  --atl:#80000A;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--text);max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+
+/* SCARF STRIPE */
+.scarf-stripe{
+  height:8px;
+  background:repeating-linear-gradient(90deg,
+    var(--pub-green) 0px,var(--pub-green) 20px,
+    var(--gold) 20px,var(--gold) 40px,
+    var(--red2) 40px,var(--red2) 60px,
+    var(--pub-green) 60px,var(--pub-green) 80px,
+    var(--cream) 80px,var(--cream) 100px);
+}
+
+/* HERO */
+.hero{
+  min-height:360px;position:relative;
+  display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,rgba(10,16,9,0.9) 65%,var(--black) 100%),
+    linear-gradient(135deg,rgba(26,46,26,0.9) 0%,rgba(139,26,26,0.3) 50%,rgba(0,0,0,0.8) 100%);
+}
+.hero-lights{
+  position:absolute;inset:0;
+  background:
+    conic-gradient(from 220deg at 15% 0%,rgba(201,168,76,0.12) 0deg,transparent 25deg,transparent 360deg),
+    conic-gradient(from 320deg at 85% 0%,rgba(201,168,76,0.1) 0deg,transparent 20deg,transparent 360deg);
+  pointer-events:none;
+}
+.hero-texture{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(201,168,76,0.04) 1px,transparent 1px);
+  background-size:24px 24px;pointer-events:none;
+}
+.hero-scarves{
+  position:absolute;top:0;left:0;right:0;height:60px;
+  background:repeating-linear-gradient(90deg,
+    rgba(139,26,26,0.3) 0px,rgba(139,26,26,0.3) 8px,
+    rgba(26,46,26,0.3) 8px,rgba(26,46,26,0.3) 16px,
+    rgba(201,168,76,0.2) 16px,rgba(201,168,76,0.2) 24px,
+    rgba(178,34,34,0.2) 24px,rgba(178,34,34,0.2) 32px);
+  opacity:.4;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,0.6),transparent);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0.6),transparent);
+}
+
+.lang-row{
+  position:absolute;top:12px;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 16px;z-index:10;
+}
+.lang-pill{
+  background:rgba(0,0,0,0.65);border:1px solid rgba(201,168,76,0.4);
+  border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600;
+  color:var(--gold2);letter-spacing:.5px;backdrop-filter:blur(8px);
+}
+.award-pill{
+  background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);
+  border-radius:20px;padding:5px 12px;font-size:10px;color:var(--gold);
+  letter-spacing:.5px;backdrop-filter:blur(8px);font-weight:600;
+}
+
+.hero-content{position:relative;z-index:5;padding:0 20px 22px;}
+.bar-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.bar-emblem{
+  width:62px;height:62px;
+  background:linear-gradient(135deg,var(--pub-green),#0D1A0D);
+  border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  box-shadow:0 0 28px rgba(201,168,76,0.35),inset 0 1px 0 rgba(201,168,76,0.2);
+  flex-shrink:0;border:1px solid rgba(201,168,76,0.3);
+}
+.bar-name{font-family:'Anton';font-size:24px;letter-spacing:2px;color:var(--white);line-height:1;}
+.bar-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.5px;}
+.bar-since{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+  background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);
+  border-radius:8px;padding:2px 8px;
+  font-size:9px;color:var(--gold);font-weight:600;letter-spacing:1px;text-transform:uppercase;
+}
+.hero-hl{
+  font-family:'Anton';font-size:50px;line-height:.88;
+  letter-spacing:3px;color:var(--white);margin-bottom:8px;
+  text-shadow:0 2px 20px rgba(0,0,0,0.5);
+}
+.hero-hl .g{color:var(--gold);}
+.hero-hl .r{color:var(--red2);}
+.hero-sub{
+  font-family:'Barlow Condensed';font-size:14px;letter-spacing:2px;
+  color:rgba(255,255,255,0.55);text-transform:uppercase;margin-bottom:16px;
+}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.hero-pill{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;padding:5px 12px;font-size:11px;
+  color:rgba(255,255,255,0.65);backdrop-filter:blur(4px);
+}
+
+/* TICKER */
+.ticker{
+  background:linear-gradient(90deg,var(--red),var(--atl),var(--red));
+  padding:11px 16px;border-top:1px solid rgba(201,168,76,0.3);
+  border-bottom:2px solid var(--gold);
+  display:flex;align-items:center;gap:12px;
+  position:relative;overflow:hidden;
+}
+.ticker::before{
+  content:'';position:absolute;top:-50%;left:-10%;
+  width:30px;height:200%;background:rgba(255,255,255,0.07);
+  transform:skewX(-20deg);animation:shine 5s ease infinite;
+}
+@keyframes shine{0%{left:-20%}100%{left:120%}}
+.ticker-lbl{font-family:'Barlow Condensed';font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;text-transform:uppercase;white-space:nowrap;flex-shrink:0;}
+.ticker-flags{font-size:20px;display:flex;align-items:center;gap:6px;}
+.ticker-vs{font-size:10px;color:rgba(255,255,255,0.4);font-weight:700;letter-spacing:1px;}
+.ticker-teams{font-family:'Barlow Condensed';font-size:13px;font-weight:700;color:var(--white);letter-spacing:.5px;flex:1;}
+.ticker-time{font-family:'Barlow Condensed';font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:1px;flex-shrink:0;}
+
+/* COUNTDOWN */
+.cd-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;
+}
+.cd-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;}
+.cd-digits{display:flex;gap:6px;align-items:center;}
+.cd-unit{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.cd-n{font-family:'Anton';font-size:22px;color:var(--gold);letter-spacing:1px;line-height:1;}
+.cd-l{font-size:8px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.cd-sep{font-family:'Anton';font-size:18px;color:var(--border);margin-bottom:8px;}
+
+/* ATLANTA MATCHES */
+.section-wrap{padding:20px 16px 0;}
+.section-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.section-title{font-family:'Anton';font-size:18px;letter-spacing:2px;color:var(--white);}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+
+.match-list{display:flex;flex-direction:column;gap:8px;}
+.match-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+  position:relative;overflow:hidden;
+  cursor:pointer;transition:all .2s;
+}
+.match-item.today{border-color:var(--gold);background:linear-gradient(135deg,rgba(201,168,76,0.08),var(--surface));}
+.match-item.selected{border-color:var(--wa);background:linear-gradient(135deg,rgba(37,211,102,0.08),var(--surface));}
+.match-item:active{transform:scale(.98);}
+.match-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,var(--gold),var(--red));
+  border-radius:3px 0 0 3px;
+}
+.match-item.selected::before{background:linear-gradient(to bottom,var(--wa),#1da851);}
+.match-flags{font-size:22px;display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.match-vs-sm{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;}
+.match-info{flex:1;}
+.match-teams-nm{font-family:'Barlow Condensed';font-size:15px;font-weight:700;color:var(--white);letter-spacing:.5px;margin-bottom:2px;}
+.match-meta{font-size:10px;color:var(--muted);}
+.match-time-col{text-align:right;flex-shrink:0;}
+.match-time-val{font-family:'Barlow Condensed';font-size:16px;font-weight:700;color:var(--gold);letter-spacing:1px;}
+.match-date-val{font-size:9px;color:var(--muted);margin-top:1px;}
+.today-badge{
+  position:absolute;top:8px;right:10px;
+  background:var(--gold);color:var(--black);
+  font-size:8px;font-weight:700;letter-spacing:1px;
+  padding:2px 7px;border-radius:8px;text-transform:uppercase;
+}
+.selected-badge{
+  position:absolute;top:8px;right:10px;
+  background:var(--wa);color:var(--white);
+  font-size:8px;font-weight:700;letter-spacing:1px;
+  padding:2px 7px;border-radius:8px;text-transform:uppercase;
+}
+
+/* RESERVATION FORM */
+.res-form{
+  margin:20px 16px 0;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+}
+.res-form-hdr{
+  padding:14px 16px;border-bottom:1px solid var(--border);
+  background:linear-gradient(90deg,rgba(201,168,76,0.08),transparent);
+}
+.res-form-title{font-family:'Anton';font-size:16px;letter-spacing:2px;color:var(--white);margin-bottom:2px;}
+.res-form-sub{font-size:11px;color:var(--muted);}
+.res-form-body{padding:16px;}
+
+.form-row{margin-bottom:14px;}
+.form-label{
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:6px;display:block;
+}
+.form-select,.form-input{
+  width:100%;background:var(--surface2);
+  border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;color:var(--text);
+  font-family:'Barlow';font-size:14px;outline:none;
+  transition:border-color .2s;appearance:none;
+  -webkit-appearance:none;
+}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+.form-select:focus,.form-input:focus{border-color:var(--gold);}
+.form-select::placeholder,.form-input::placeholder{color:var(--muted);}
+.form-select option{background:#1A2E1A;color:var(--text);}
+
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+
+.selected-match-display{
+  background:rgba(37,211,102,0.06);
+  border:1px solid rgba(37,211,102,0.2);
+  border-radius:10px;padding:10px 14px;
+  font-size:13px;color:var(--text);
+  display:flex;align-items:center;gap:8px;
+}
+.selected-match-display.empty{
+  background:var(--surface2);border-color:var(--border);color:var(--muted);
+}
+.match-selected-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--wa);flex-shrink:0;
+  animation:blink 1.5s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* HOW IT WORKS */
+.how-box{
+  margin:20px 16px 0;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;padding:16px;
+}
+.how-ttl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px;}
+.how-step{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.how-step:last-child{margin-bottom:0;}
+.step-n{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--pub-green),#0D1A0D);
+  border:1px solid var(--gold);color:var(--gold);
+  font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-t{font-size:13px;color:var(--text);}
+
+/* LOCATIONS */
+.locations{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 16px 0;}
+.loc-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;}
+.loc-badge{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:4px;}
+.loc-badge.new-loc{color:var(--red2);}
+.loc-name{font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.loc-addr{font-size:10px;color:var(--muted);line-height:1.5;margin-bottom:8px;}
+.loc-link{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--gold);font-weight:600;cursor:pointer;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:3px 8px;}
+
+/* CTA */
+.cta-zone{padding:20px 16px 36px;background:linear-gradient(0deg,var(--black) 60%,transparent);position:sticky;bottom:0;}
+.cta-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--wa),#1da851);
+  color:var(--white);border:none;border-radius:14px;
+  padding:18px 20px;
+  font-family:'Barlow Condensed';font-size:18px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 24px rgba(37,211,102,0.3);transition:all .2s;
+}
+.cta-btn:active{transform:scale(.98);}
+.cta-note{text-align:center;font-size:11px;color:var(--muted);margin-top:8px;}
+
+/* FOOTER */
+.footer{padding:20px 16px;text-align:center;border-top:1px solid var(--border);}
+.footer-award{display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:6px 14px;font-size:11px;color:var(--gold);font-weight:600;margin-bottom:12px;}
+.footer-txt{font-size:11px;color:var(--muted);line-height:1.7;}
+.footer-brand{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,0.3);margin-top:8px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(12px);background:linear-gradient(135deg,var(--gold),var(--red));color:var(--black);padding:10px 20px;border-radius:20px;font-size:12px;font-weight:700;opacity:0;transition:all .3s;z-index:100;white-space:nowrap;pointer-events:none;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:fadeUp .4s ease both;}
+body.rtl{direction:rtl;}
+</style>
+</head>
+<body>
+
+<div class="scarf-stripe"></div>
+<div class="toast" id="toast"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lights"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-scarves"></div>
+  <div class="lang-row">
+    <div class="lang-pill" id="langBadge">🌐 English</div>
+    <div class="award-pill">🏆 America's Best Soccer Bar</div>
+  </div>
+  <div class="hero-content">
+    <div class="bar-row">
+      <div class="bar-emblem">⚽</div>
+      <div>
+        <div class="bar-name">BREWHOUSE CAFE</div>
+        <div class="bar-sub">ATLANTA'S ULTIMATE SOCCER BAR</div>
+        <div class="bar-since">⚽ Since 1997 · Now in South Downtown</div>
+      </div>
+    </div>
+    <div class="hero-hl" id="heroHL">WHERE THE<br><span class="g">WORLD</span><br><span class="r">WATCHES</span></div>
+    <div class="hero-sub" id="heroSub">Reserve your table · Secure your seat · Skip the chaos</div>
+    <div class="hero-pills">
+      <div class="hero-pill">📍 <span id="distTxt">89 Broad St SW · South Downtown</span></div>
+      <div class="hero-pill">🕐 <span id="hoursTxt">Weekends from 7AM</span></div>
+      <div class="hero-pill">📺 28 screens</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-lbl" id="tickerLbl">NEXT MATCH · ATLANTA</div>
+  <div class="ticker-flags" id="tickerFlags">🇨🇦 <span class="ticker-vs">vs</span> 🇪🇨</div>
+  <div class="ticker-teams" id="tickerTeams">CANADA vs ECUADOR</div>
+  <div class="ticker-time" id="tickerTime">6PM ET</div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="cd-bar">
+  <div class="cd-lbl" id="cdLbl">KICKOFF IN</div>
+  <div class="cd-digits">
+    <div class="cd-unit"><div class="cd-n" id="cdD">00</div><div class="cd-l" id="cdDL">DAYS</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><div class="cd-n" id="cdH">00</div><div class="cd-l" id="cdHL">HRS</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><div class="cd-n" id="cdM">00</div><div class="cd-l" id="cdML">MIN</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><div class="cd-n" id="cdS">00</div><div class="cd-l" id="cdSL">SEC</div></div>
+  </div>
+</div>
+
+<!-- STEP 1 — PICK A MATCH -->
+<div class="section-wrap">
+  <div class="section-hdr">
+    <div class="section-title" id="step1Title">1 · PICK YOUR MATCH</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="match-list" id="matchList"></div>
+</div>
+
+<!-- STEP 2 — RESERVATION FORM -->
+<div class="res-form">
+  <div class="res-form-hdr">
+    <div class="res-form-title" id="step2Title">2 · YOUR RESERVATION</div>
+    <div class="res-form-sub" id="step2Sub">Fill in your details and we confirm via WhatsApp</div>
+  </div>
+  <div class="res-form-body">
+
+    <div class="form-row">
+      <label class="form-label" id="matchLabel">SELECTED MATCH</label>
+      <div class="selected-match-display empty" id="selectedMatchDisplay">
+        <span id="selectedMatchText">← Tap a match above to select</span>
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div>
+        <label class="form-label" id="partyLabel">PARTY SIZE</label>
+        <select class="form-select" id="partySize">
+          <option value="">Select...</option>
+          <option value="1">1 person</option>
+          <option value="2">2 people</option>
+          <option value="3">3 people</option>
+          <option value="4">4 people</option>
+          <option value="5">5 people</option>
+          <option value="6">6 people</option>
+          <option value="7–10">7–10 people</option>
+          <option value="10+">10+ people</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label" id="timeLabel">ARRIVAL TIME</label>
+        <select class="form-select" id="arrivalTime">
+          <option value="">Select...</option>
+          <option value="1hr before kickoff">1hr before kickoff</option>
+          <option value="30min before kickoff">30min before kickoff</option>
+          <option value="At kickoff">At kickoff</option>
+          <option value="After kickoff">After kickoff</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" id="nameLabel">YOUR NAME</label>
+      <input class="form-input" id="guestName" type="text" placeholder="First name..." />
+    </div>
+
+    <div class="form-row" style="margin-bottom:0">
+      <label class="form-label" id="notesLabel">SPECIAL REQUESTS (OPTIONAL)</label>
+      <input class="form-input" id="specialReq" type="text" placeholder="Birthday, accessibility needs, etc..." />
+    </div>
+
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-box" style="margin-top:20px;margin-left:16px;margin-right:16px;">
+  <div class="how-ttl" id="howTtl">HOW IT WORKS</div>
+  <div class="how-step"><div class="step-n">1</div><div class="step-t" id="s1">Pick your match from the schedule above</div></div>
+  <div class="how-step"><div class="step-n">2</div><div class="step-t" id="s2">Fill in your party size and arrival time</div></div>
+  <div class="how-step"><div class="step-n">3</div><div class="step-t" id="s3">Tap "Reserve on WhatsApp" — message pre-fills in your language</div></div>
+  <div class="how-step"><div class="step-n">4</div><div class="step-t" id="s4">We confirm your table instantly ✅</div></div>
+</div>
+
+<!-- LOCATIONS -->
+<div class="locations">
+  <div class="loc-card">
+    <div class="loc-badge">📍 Original</div>
+    <div class="loc-name">Little Five Points</div>
+    <div class="loc-addr">401 Moreland Ave NE<br>Atlanta, GA 30307</div>
+    <div class="loc-link" onclick="window.open('https://maps.google.com/?q=401+Moreland+Ave+Atlanta','_blank')">🗺️ <span id="mapTxt1">Directions</span></div>
+  </div>
+  <div class="loc-card" style="border-color:rgba(178,34,34,0.4);">
+    <div class="loc-badge new-loc">🆕 World Cup</div>
+    <div class="loc-name">South Downtown</div>
+    <div class="loc-addr">89 Broad St SW<br>Atlanta, GA 30303</div>
+    <div class="loc-link" style="color:var(--red2);border-color:rgba(178,34,34,0.3);background:rgba(178,34,34,0.06);" onclick="window.open('https://maps.google.com/?q=89+Broad+St+SW+Atlanta','_blank')">🗺️ <span id="mapTxt2">Directions</span></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-zone">
+  <button class="cta-btn" onclick="doReserve()">
+    💬 <span id="ctaTxt">RESERVE ON WHATSAPP</span>
+  </button>
+  <div class="cta-note" id="ctaNote">Opens WhatsApp · message pre-filled in your language · free</div>
+</div>
+
+<div class="footer">
+  <div class="footer-award">🏆 America's Best Soccer Bar · Men in Blazers 2024–25</div>
+  <div class="footer-txt" id="footTxt">© 2026 Brewhouse Cafe Atlanta · Since 1997<br>Proudly hosting the world during FIFA World Cup 2026™ ⚽</div>
+  <div class="footer-brand">Powered by MatchOrder</div>
+</div>
+
+<script>
+const WA_NUMBER = "213667417254";
+
+const ATL_MATCHES = [
+  {date:"2026-06-13",time:"18:00",home:"Canada",away:"Ecuador",hf:"🇨🇦",af:"🇪🇨",stage:"GROUP A"},
+  {date:"2026-06-17",time:"15:00",home:"Germany",away:"TBD",hf:"🇩🇪",af:"⚽",stage:"GROUP F"},
+  {date:"2026-06-22",time:"15:00",home:"TBD",away:"TBD",hf:"⚽",af:"⚽",stage:"GROUP C"},
+  {date:"2026-06-26",time:"18:00",home:"TBD",away:"TBD",hf:"⚽",af:"⚽",stage:"GROUP H"},
+  {date:"2026-06-30",time:"15:00",home:"TBD",away:"TBD",hf:"⚽",af:"⚽",stage:"ROUND OF 32"},
+  {date:"2026-07-04",time:"15:00",home:"TBD",away:"TBD",hf:"⚽",af:"⚽",stage:"ROUND OF 16"},
+  {date:"2026-07-09",time:"15:00",home:"TBD",away:"TBD",hf:"⚽",af:"⚽",stage:"QUARTER-FINAL"},
+  {date:"2026-07-14",time:"15:00",home:"TBD",away:"TBD",hf:"⚽",af:"⚽",stage:"SEMI-FINAL"},
+];
+
+const TICKER = [
+  {date:"2026-06-11",time:"15:00",home:"Mexico",away:"South Africa",hf:"🇲🇽",af:"🇿🇦"},
+  {date:"2026-06-12",time:"21:00",home:"USA",away:"Paraguay",hf:"🇺🇸",af:"🇵🇾"},
+  {date:"2026-06-13",time:"18:00",home:"Canada",away:"Ecuador",hf:"🇨🇦",af:"🇪🇨"},
+  {date:"2026-07-19",time:"15:00",home:"TBD",away:"TBD",hf:"🏆",af:"🏆"},
+];
+
+const T = {
+  en:{langBadge:"🇬🇧 English",heroHL:"WHERE THE<br><span class='g'>WORLD</span><br><span class='r'>WATCHES</span>",heroSub:"Reserve your table · Secure your seat · Skip the chaos",distTxt:"89 Broad St SW · South Downtown",hoursTxt:"Weekends from 7AM",tickerLbl:"NEXT MATCH · ATLANTA",cdLbl:"KICKOFF IN",cdDL:"DAYS",cdHL:"HRS",cdML:"MIN",cdSL:"SEC",step1Title:"1 · PICK YOUR MATCH",step2Title:"2 · YOUR RESERVATION",step2Sub:"Fill in your details and we confirm via WhatsApp",matchLabel:"SELECTED MATCH",selectedEmpty:"← Tap a match above to select",partyLabel:"PARTY SIZE",timeLabel:"ARRIVAL TIME",nameLabel:"YOUR NAME",namePH:"First name...",notesLabel:"SPECIAL REQUESTS (OPTIONAL)",notesPH:"Birthday, accessibility needs, etc...",howTtl:"HOW IT WORKS",s1:"Pick your match from the schedule above",s2:"Fill in your party size and arrival time",s3:'Tap "Reserve on WhatsApp" — message pre-fills in your language',s4:"We confirm your table instantly ✅",ctaTxt:"RESERVE ON WHATSAPP",ctaNote:"Opens WhatsApp · message pre-filled in your language · free",footTxt:"© 2026 Brewhouse Cafe Atlanta · Since 1997 · FIFA World Cup 2026™ ⚽",mapTxt1:"Directions",mapTxt2:"Directions",today:"TODAY",vsText:"vs",
+   partySizes:["Select...","1 person","2 people","3 people","4 people","5 people","6 people","7–10 people","10+ people"],
+   times:["Select...","1hr before kickoff","30min before kickoff","At kickoff","After kickoff"],
+   waMsg:(match,party,time,name,notes)=>`Hi Brewhouse! ⚽\n\nI'd like to reserve a table:\n\n📅 Match: ${match}\n👥 Party: ${party}\n🕐 Arrival: ${time}\n👤 Name: ${name}${notes?'\n📝 Notes: '+notes:''}\n\nThank you!\n\n*Powered by MatchOrder*`},
+  es:{langBadge:"🇪🇸 Español",heroHL:"DONDE EL<br><span class='g'>MUNDO</span><br><span class='r'>VE EL FÚTBOL</span>",heroSub:"Reservá tu mesa · Asegurá tu lugar · Sin esperar",distTxt:"89 Broad St SW · South Downtown",hoursTxt:"Fines de semana desde 7AM",tickerLbl:"PRÓXIMO PARTIDO · ATLANTA",cdLbl:"INICIO EN",cdDL:"DÍAS",cdHL:"HRS",cdML:"MIN",cdSL:"SEG",step1Title:"1 · ELEGÍ TU PARTIDO",step2Title:"2 · TU RESERVA",step2Sub:"Completá tus datos y te confirmamos por WhatsApp",matchLabel:"PARTIDO SELECCIONADO",selectedEmpty:"← Tocá un partido arriba para seleccionar",partyLabel:"CANTIDAD DE PERSONAS",timeLabel:"HORA DE LLEGADA",nameLabel:"TU NOMBRE",namePH:"Nombre...",notesLabel:"PEDIDOS ESPECIALES (OPCIONAL)",notesPH:"Cumpleaños, accesibilidad, etc...",howTtl:"CÓMO FUNCIONA",s1:"Elegí tu partido del calendario",s2:"Completá tu nombre y hora de llegada",s3:'Tocá "Reservar por WhatsApp" — el mensaje se completa solo',s4:"Te confirmamos la mesa al instante ✅",ctaTxt:"RESERVAR POR WHATSAPP",ctaNote:"Abre WhatsApp · mensaje listo en tu idioma · gratis",footTxt:"© 2026 Brewhouse Cafe Atlanta · Desde 1997 · Copa del Mundo FIFA 2026™ ⚽",mapTxt1:"Cómo llegar",mapTxt2:"Cómo llegar",today:"HOY",vsText:"vs",
+   partySizes:["Seleccionar...","1 persona","2 personas","3 personas","4 personas","5 personas","6 personas","7–10 personas","10+ personas"],
+   times:["Seleccionar...","1hr antes del partido","30min antes del partido","Al inicio del partido","Después del inicio"],
+   waMsg:(match,party,time,name,notes)=>`¡Hola Brewhouse! ⚽\n\nQuiero reservar una mesa:\n\n📅 Partido: ${match}\n👥 Personas: ${party}\n🕐 Llegada: ${time}\n👤 Nombre: ${name}${notes?'\n📝 Notas: '+notes:''}\n\n¡Gracias!\n\n*Powered by MatchOrder*`},
+  pt:{langBadge:"🇧🇷 Português",heroHL:"ONDE O<br><span class='g'>MUNDO</span><br><span class='r'>ASSISTE</span>",heroSub:"Reserve sua mesa · Garanta seu lugar · Sem espera",distTxt:"89 Broad St SW · South Downtown",hoursTxt:"Fins de semana a partir das 7h",tickerLbl:"PRÓXIMO JOGO · ATLANTA",cdLbl:"INÍCIO EM",cdDL:"DIAS",cdHL:"HRS",cdML:"MIN",cdSL:"SEG",step1Title:"1 · ESCOLHA SEU JOGO",step2Title:"2 · SUA RESERVA",step2Sub:"Preencha seus dados e confirmamos pelo WhatsApp",matchLabel:"JOGO SELECIONADO",selectedEmpty:"← Toque em um jogo acima para selecionar",partyLabel:"NÚMERO DE PESSOAS",timeLabel:"HORÁRIO DE CHEGADA",nameLabel:"SEU NOME",namePH:"Primeiro nome...",notesLabel:"PEDIDOS ESPECIAIS (OPCIONAL)",notesPH:"Aniversário, acessibilidade, etc...",howTtl:"COMO FUNCIONA",s1:"Escolha seu jogo no calendário",s2:"Preencha o tamanho do grupo e horário",s3:'Toque em "Reservar pelo WhatsApp" — mensagem já preenchida',s4:"Confirmamos sua mesa na hora ✅",ctaTxt:"RESERVAR PELO WHATSAPP",ctaNote:"Abre WhatsApp · mensagem em português · gratuito",footTxt:"© 2026 Brewhouse Cafe Atlanta · Desde 1997 · Copa do Mundo FIFA 2026™ ⚽",mapTxt1:"Como chegar",mapTxt2:"Como chegar",today:"HOJE",vsText:"vs",
+   partySizes:["Selecionar...","1 pessoa","2 pessoas","3 pessoas","4 pessoas","5 pessoas","6 pessoas","7–10 pessoas","10+ pessoas"],
+   times:["Selecionar...","1h antes do jogo","30min antes do jogo","No início do jogo","Após o início"],
+   waMsg:(match,party,time,name,notes)=>`Olá Brewhouse! ⚽\n\nGostaria de reservar uma mesa:\n\n📅 Jogo: ${match}\n👥 Pessoas: ${party}\n🕐 Chegada: ${time}\n👤 Nome: ${name}${notes?'\n📝 Obs: '+notes:''}\n\nObrigado!\n\n*Powered by MatchOrder*`},
+  fr:{langBadge:"🇫🇷 Français",heroHL:"OÙ LE<br><span class='g'>MONDE</span><br><span class='r'>REGARDE</span>",heroSub:"Réservez votre table · Sécurisez votre place · Sans attente",distTxt:"89 Broad St SW · South Downtown",hoursTxt:"Weekends dès 7h",tickerLbl:"PROCHAIN MATCH · ATLANTA",cdLbl:"COUP D'ENVOI DANS",cdDL:"JOURS",cdHL:"HRS",cdML:"MIN",cdSL:"SEC",step1Title:"1 · CHOISISSEZ VOTRE MATCH",step2Title:"2 · VOTRE RÉSERVATION",step2Sub:"Remplissez vos détails et on confirme par WhatsApp",matchLabel:"MATCH SÉLECTIONNÉ",selectedEmpty:"← Touchez un match ci-dessus pour sélectionner",partyLabel:"NOMBRE DE PERSONNES",timeLabel:"HEURE D'ARRIVÉE",nameLabel:"VOTRE NOM",namePH:"Prénom...",notesLabel:"DEMANDES SPÉCIALES (OPTIONNEL)",notesPH:"Anniversaire, accessibilité, etc...",howTtl:"COMMENT ÇA MARCHE",s1:"Choisissez votre match dans le calendrier",s2:"Indiquez le nombre de personnes et l'heure",s3:'Touchez "Réserver sur WhatsApp" — message pré-rempli',s4:"On confirme votre table instantanément ✅",ctaTxt:"RÉSERVER SUR WHATSAPP",ctaNote:"Ouvre WhatsApp · message en français · gratuit",footTxt:"© 2026 Brewhouse Cafe Atlanta · Depuis 1997 · FIFA Coupe du Monde 2026™ ⚽",mapTxt1:"Itinéraire",mapTxt2:"Itinéraire",today:"AUJOURD'HUI",vsText:"vs",
+   partySizes:["Sélectionner...","1 personne","2 personnes","3 personnes","4 personnes","5 personnes","6 personnes","7–10 personnes","10+ personnes"],
+   times:["Sélectionner...","1h avant le coup d'envoi","30min avant","Au coup d'envoi","Après le début"],
+   waMsg:(match,party,time,name,notes)=>`Bonjour Brewhouse! ⚽\n\nJe voudrais réserver une table:\n\n📅 Match: ${match}\n👥 Personnes: ${party}\n🕐 Arrivée: ${time}\n👤 Nom: ${name}${notes?'\n📝 Notes: '+notes:''}\n\nMerci!\n\n*Powered by MatchOrder*`},
+  ar:{langBadge:"🌍 العربية",heroHL:"حيث يشاهد<br><span class='g'>العالم</span><br><span class='r'>كرة القدم</span>",heroSub:"احجز طاولتك · أمّن مكانك · تجاوز الازدحام",distTxt:"89 برود ست SW · ساوث داونتاون",hoursTxt:"نهايات الأسبوع من 7 صباحاً",tickerLbl:"المباراة القادمة · أتلانتا",cdLbl:"ينطلق خلال",cdDL:"يوم",cdHL:"ساعة",cdML:"دقيقة",cdSL:"ثانية",step1Title:"1 · اختر مباراتك",step2Title:"2 · تفاصيل الحجز",step2Sub:"أدخل بياناتك وسنؤكد عبر واتساب",matchLabel:"المباراة المختارة",selectedEmpty:"← اضغط على مباراة أعلاه للاختيار",partyLabel:"عدد الأشخاص",timeLabel:"وقت الوصول",nameLabel:"اسمك",namePH:"الاسم الأول...",notesLabel:"طلبات خاصة (اختياري)",notesPH:"عيد ميلاد، احتياجات خاصة، إلخ...",howTtl:"كيف يعمل",s1:"اختر مباراتك من الجدول",s2:"أدخل عدد الأشخاص ووقت الوصول",s3:'اضغط "احجز عبر واتساب" — الرسالة تُملأ تلقائياً',s4:"نؤكد طاولتك فوراً ✅",ctaTxt:"احجز عبر واتساب",ctaNote:"يفتح واتساب · الرسالة جاهزة بلغتك · مجاناً",footTxt:"© 2026 برويهاوس كافيه · منذ 1997 · كأس العالم FIFA 2026™ ⚽",mapTxt1:"الاتجاهات",mapTxt2:"الاتجاهات",today:"اليوم",vsText:"ضد",
+   partySizes:["اختر...","1 شخص","2 أشخاص","3 أشخاص","4 أشخاص","5 أشخاص","6 أشخاص","7–10 أشخاص","أكثر من 10"],
+   times:["اختر...","قبل ساعة من الانطلاق","قبل 30 دقيقة","عند الانطلاق","بعد الانطلاق"],
+   waMsg:(match,party,time,name,notes)=>`مرحباً برويهاوس! ⚽\n\nأريد حجز طاولة:\n\n📅 المباراة: ${match}\n👥 عدد الأشخاص: ${party}\n🕐 وقت الوصول: ${time}\n👤 الاسم: ${name}${notes?'\n📝 ملاحظات: '+notes:''}\n\nشكراً!\n\n*Powered by MatchOrder*`},
+};
+
+let lang="en", selectedMatch=null;
+
+function init(){
+  const bl=(navigator.language||"en").slice(0,2).toLowerCase();
+  lang=Object.keys(T).includes(bl)?bl:"en";
+  if(lang==="ar")document.body.classList.add("rtl");
+  applyLang();
+  updateTicker();
+  startCD();
+  renderMatches();
+}
+
+function applyLang(){
+  const t=T[lang];
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.innerHTML=v;};
+  const p=(id,v)=>{const e=document.getElementById(id);if(e)e.placeholder=v;};
+  s("langBadge",t.langBadge);s("heroHL",t.heroHL);s("heroSub",t.heroSub);
+  s("distTxt",t.distTxt);s("hoursTxt",t.hoursTxt);
+  s("tickerLbl",t.tickerLbl);
+  s("cdLbl",t.cdLbl);s("cdDL",t.cdDL);s("cdHL",t.cdHL);s("cdML",t.cdML);s("cdSL",t.cdSL);
+  s("step1Title",t.step1Title);s("step2Title",t.step2Title);s("step2Sub",t.step2Sub);
+  s("matchLabel",t.matchLabel);
+  s("partyLabel",t.partyLabel);s("timeLabel",t.timeLabel);
+  s("nameLabel",t.nameLabel);p("guestName",t.namePH);
+  s("notesLabel",t.notesLabel);p("specialReq",t.notesPH);
+  s("howTtl",t.howTtl);s("s1",t.s1);s("s2",t.s2);s("s3",t.s3);s("s4",t.s4);
+  s("ctaTxt",t.ctaTxt);s("ctaNote",t.ctaNote);s("footTxt",t.footTxt);
+  s("mapTxt1",t.mapTxt1);s("mapTxt2",t.mapTxt2);
+  // Rebuild selects with translated options
+  buildSelect("partySize",t.partySizes);
+  buildSelect("arrivalTime",t.times);
+  updateSelectedDisplay();
+  renderMatches();
+}
+
+function buildSelect(id,options){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const val=el.value;
+  el.innerHTML=options.map((o,i)=>`<option value="${i===0?'':o}">${o}</option>`).join("");
+}
+
+function getNextTicker(){
+  const now=new Date();
+  for(const m of TICKER){const dt=new Date(`${m.date}T${m.time}:00`);if(dt>now)return{...m,dt};}
+  return{...TICKER[TICKER.length-1],dt:new Date("2026-07-19T15:00:00")};
+}
+
+function updateTicker(){
+  const m=getNextTicker();
+  document.getElementById("tickerFlags").innerHTML=`${m.hf} <span class="ticker-vs">${T[lang].vsText}</span> ${m.af}`;
+  document.getElementById("tickerTeams").textContent=`${m.home.toUpperCase()} ${T[lang].vsText.toUpperCase()} ${m.away.toUpperCase()}`;
+  document.getElementById("tickerTime").textContent=m.time.replace(":00","")+" ET";
+}
+
+function startCD(){
+  function tick(){
+    const now=new Date();const m=getNextTicker();
+    let diff=Math.max(0,m.dt-now)/1000;
+    const d=Math.floor(diff/86400);diff%=86400;
+    const h=Math.floor(diff/3600);diff%=3600;
+    const mn=Math.floor(diff/60);const sc=Math.floor(diff%60);
+    const p=n=>String(n).padStart(2,"0");
+    document.getElementById("cdD").textContent=p(d);
+    document.getElementById("cdH").textContent=p(h);
+    document.getElementById("cdM").textContent=p(mn);
+    document.getElementById("cdS").textContent=p(sc);
+  }
+  tick();setInterval(tick,1000);
+}
+
+function renderMatches(){
+  const t=T[lang];
+  const now=new Date();
+  const today=now.toISOString().slice(0,10);
+  document.getElementById("matchList").innerHTML=ATL_MATCHES.map((m,i)=>{
+    const isToday=m.date===today;
+    const isSel=selectedMatch===i;
+    const dt=new Date(`${m.date}T${m.time}:00`);
+    const dateStr=dt.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+    const matchLabel=`${m.home} ${t.vsText} ${m.away} · ${dateStr}`;
+    return`<div class="match-item ${isToday?'today':''} ${isSel?'selected':''}" onclick="selectMatch(${i},'${matchLabel}')">
+      ${isToday&&!isSel?`<div class="today-badge">${t.today}</div>`:''}
+      ${isSel?`<div class="selected-badge">✓ Selected</div>`:''}
+      <div class="match-flags">${m.hf} <span class="match-vs-sm">${t.vsText}</span> ${m.af}</div>
+      <div class="match-info">
+        <div class="match-teams-nm">${m.home.toUpperCase()} ${t.vsText.toUpperCase()} ${m.away.toUpperCase()}</div>
+        <div class="match-meta">${m.stage} · Atlanta Stadium</div>
+      </div>
+      <div class="match-time-col">
+        <div class="match-time-val">${m.time.replace(":00","")}</div>
+        <div class="match-date-val">${dateStr}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function selectMatch(idx,label){
+  selectedMatch=idx;
+  updateSelectedDisplay(label);
+  renderMatches();
+  document.querySelector(".res-form").scrollIntoView({behavior:"smooth",block:"nearest"});
+  showToast(`⚽ ${ATL_MATCHES[idx].home} vs ${ATL_MATCHES[idx].away}`);
+}
+
+function updateSelectedDisplay(label){
+  const el=document.getElementById("selectedMatchDisplay");
+  const txt=document.getElementById("selectedMatchText");
+  if(selectedMatch!==null&&label){
+    el.classList.remove("empty");
+    el.innerHTML=`<div class="match-selected-dot"></div><span>${label}</span>`;
+  } else if(selectedMatch===null){
+    el.classList.add("empty");
+    txt.textContent=T[lang].selectedEmpty;
+  }
+}
+
+function doReserve(){
+  const t=T[lang];
+  const match=selectedMatch!==null?`${ATL_MATCHES[selectedMatch].home} vs ${ATL_MATCHES[selectedMatch].away} · ${new Date(ATL_MATCHES[selectedMatch].date+'T12:00:00').toLocaleDateString("en-US",{month:"short",day:"numeric"})}`:null;
+  const party=document.getElementById("partySize").value;
+  const time=document.getElementById("arrivalTime").value;
+  const name=document.getElementById("guestName").value.trim();
+  const notes=document.getElementById("specialReq").value.trim();
+
+  if(!match){showToast("⚽ Please select a match first");return;}
+  if(!party){showToast("👥 Please select party size");return;}
+  if(!time){showToast("🕐 Please select arrival time");return;}
+  if(!name){showToast("👤 Please enter your name");return;}
+
+  const msg=t.waMsg(match,party,time,name,notes);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+function showToast(msg){
+  const el=document.getElementById("toast");
+  el.textContent=msg;el.classList.add("on");
+  setTimeout(()=>el.classList.remove("on"),2000);
+}
+
+init();
+</script>
+</body>
+</html>
